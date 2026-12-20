@@ -32,10 +32,10 @@ function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 function ld(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function today(){var d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 
-var R={"kitchen":["clear the counters","load the dishwasher","wipe the stove","take out the trash","sweep the floor"],
-"bathroom":["wipe the sink and mirror","scrub the toilet","swap the towels","wipe the counter","empty the bin"],
-"bedroom":["make the bed","put clothes away","clear the nightstand","open a window","quick vacuum"],
-"living room":["fold the throw blanket","fluff the cushions","clear the coffee table","dust surfaces","quick vacuum"]};
+var R={"kitchen":["clear counters and table","do the left over dishes","wipe the stove","quick vacuum"],
+"bathroom":["wipe the sink and mirror","scrub the toilet","swap the towels","empty the bin"],
+"bedroom":["make the bed","put clothes away","clear the nightstands","open a window","quick vacuum"],
+"living room":["clear the coffee table","clear desk","tidy shelves","quick vacuum"]};
 var room="kitchen",done=[0,0,0,0,0],left=900,iv=null;
 function fmt(s){return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
 function draw(){var r=document.getElementById("r");r.innerHTML="";Object.keys(R).forEach(function(x){var b=document.createElement("button");b.textContent=x;if(x==room)b.className="on";
