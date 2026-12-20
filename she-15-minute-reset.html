@@ -36,17 +36,17 @@ var R={"kitchen":["clear counters and table","do the left over dishes","wipe the
 "bathroom":["wipe the sink and mirror","scrub the toilet","swap the towels","empty the bin"],
 "bedroom":["make the bed","put clothes away","clear the nightstands","open a window","quick vacuum"],
 "living room":["clear the coffee table","clear desk","tidy shelves","quick vacuum"]};
-var room="kitchen",done=[0,0,0,0,0],left=900,iv=null;
+var room="kitchen",done=[0,0,0,0],left=900,iv=null;
 function fmt(s){return Math.floor(s/60)+":"+("0"+s%60).slice(-2);}
 function draw(){var r=document.getElementById("r");r.innerHTML="";Object.keys(R).forEach(function(x){var b=document.createElement("button");b.textContent=x;if(x==room)b.className="on";
-b.onclick=function(){room=x;done=[0,0,0,0,0];draw();};r.appendChild(b);});
+b.onclick=function(){room=x;done=[0,0,0,0];draw();};r.appendChild(b);});
 var u=document.getElementById("u");u.innerHTML="";var c=0;R[room].forEach(function(x,i){var li=document.createElement("li");if(done[i]){li.className="done";c++;}
 var cb=document.createElement("input");cb.type="checkbox";cb.checked=!!done[i];cb.onchange=function(){done[i]=cb.checked?1:0;draw();};
 var s=document.createElement("span");s.textContent=x;li.appendChild(cb);li.appendChild(s);u.appendChild(li);});
-document.getElementById("sc").textContent=c==5?room+" reset. so calm.":c+" of 5 done";}
+document.getElementById("sc").textContent=c==4?room+" reset. so calm.":c+" of 4 done";}
 function stop(){clearInterval(iv);iv=null;document.getElementById("go").textContent="start";}
 document.getElementById("go").onclick=function(){if(iv){stop();return;}document.getElementById("go").textContent="pause";
 iv=setInterval(function(){left--;document.getElementById("t").textContent=fmt(Math.max(0,left));if(left<=0){stop();document.getElementById("l").textContent="time. look how much you did.";left=900;}},1000);};
-document.getElementById("rs").onclick=function(){stop();left=900;done=[0,0,0,0,0];document.getElementById("t").textContent="15:00";document.getElementById("l").textContent="a calm home, a clear mind";draw();};
+document.getElementById("rs").onclick=function(){stop();left=900;done=[0,0,0,0];document.getElementById("t").textContent="15:00";document.getElementById("l").textContent="a calm home, a clear mind";draw();};
 draw();
 </script></body></html>
